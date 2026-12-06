@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analiza sesiunilor · E66</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header><div class="wrap bar"><strong><span class="mark">E</span> E66 <small>/ ETTI</small></strong><nav aria-label="Secțiuni"><a href="#grafice">Grafice</a><a href="#date">Date</a><a href="#echipa">Echipă</a></nav></div></header>
+<main class="wrap"><div class="intro"><div><p class="meta">POLITEHNICA BUCUREȘTI · GRUPA 424</p><h1>Analiza sesiunilor</h1><p class="sub">Durată, puls și consum caloric în sesiunile înregistrate.</p></div><a class="button" href="{{ url_for('download_csv') }}">↓ Descarcă CSV</a></div>
+<section class="metrics" aria-label="Indicatori">
+{% for label,value,unit in [('Sesiuni',frame|length,'înregistrări'),('Durată medie','%.1f'|format(frame.Durata.mean()),'minute'),('Date incomplete',missing|length,'sesiuni'),('Puls > MaxPuls',inverted|length,'anomalii')] %}
+<div><span>{{ label }}</span><strong>{{ value }}</strong><small>{{ unit }}</small></div>{% endfor %}</section>
+<section id="grafice"><h2>Grafice</h2><div class="charts">
+{% for key,title in titles.items() %}<article class="chart"><div class="cardhead"><h3>{{ title }}</h3><a href="{{ url_for('chart', key=key, download=1) }}" aria-label="Descarcă {{ title }} în format PNG">↓ PNG</a></div><img src="{{ url_for('chart', key=key) }}" alt="{{ title }}. {% if key=='ultimele' %}Durata și Puls, cu marcaje punct.{% elif key=='primele' %}Durata, Puls și Calorii.{% else %}Durata, Puls, MaxPuls și Calorii.{% endif %}"></article>{% endfor %}
+</div></section>
+<section class="quality"><h2>Calitatea datelor</h2><p><b>Calorii lipsă</b> · Rândurile {{ missing|join(', ') }}</p><p><b>Puls mai mare decât MaxPuls</b> · Rândurile {{ inverted|join(', ') }}</p><small>Numerotarea începe la 1. Valorile sunt păstrate ca în sursă.</small></section>
+<section id="date"><h2>Datele sesiunilor</h2><form action="#date" method="get"><label>Caută număr de rând sau valoare <input type="search" name="q" value="{{ query }}" placeholder="Ex. 409.1"></label><button>Caută</button><a href="{{ url_for('dashboard') }}#date">Resetează</a></form><p>{{ records|length }} rezultate</p>
+<div class="tablebox" tabindex="0" aria-label="Tabel derulabil"><table><thead><tr><th>Nr.</th>{% for col in frame.columns %}<th>{{ col }}</th>{% endfor %}</tr></thead><tbody>
+{% for i,values in records %}<tr><td>{{ i }}</td>{% for value in values %}<td>{{ value }}</td>{% endfor %}</tr>{% else %}<tr><td colspan="5">Nicio înregistrare găsită.</td></tr>{% endfor %}</tbody></table></div></section>
+<section id="echipa"><h2>Employee &amp; Manager</h2><div class="people">{% for e in employees %}<article><p class="meta">EMPLOYEE</p><h3>{{ e.name }}</h3><p>Salariu demonstrativ · {{ e.salary }}</p></article>{% endfor %}
+{% for m in managers %}<article><p class="meta">MANAGER</p><h3>{{ m.position }}</h3><p>{{ m.department }}</p>{% for task,status in m.tasks.items() %}<small>{{ task }} · {{ status }}</small>{% endfor %}</article>{% endfor %}</div></section>
+</main><footer class="wrap">Barbieru Mihnea-Alexandru · E66 · Tema de parcurs</footer></body></html>
