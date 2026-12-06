@@ -1,4 +1,265 @@
-:root{color-scheme:dark;--bg:#101820;--panel:#192530;--line:#364450;--muted:#acbbc4;--accent:#8ee4cf}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#edf5f5;font:16px/1.5 "Segoe UI",Arial,sans-serif}
-.wrap{width:min(1120px,92%);margin:auto}header{border-bottom:1px solid var(--line);background:#121d25}.bar,.intro,.cardhead,form,nav{display:flex;align-items:center;justify-content:space-between;gap:18px}.bar{min-height:64px}.mark{background:var(--accent);color:#14282a;padding:3px 9px;border-radius:6px;margin-right:8px}.meta{color:var(--accent);font:600 12px/1.4 Consolas,monospace;letter-spacing:1px}.intro{padding:42px 0 25px}.sub,small,.metrics span,footer{color:var(--muted)}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,4.4vw,62px);letter-spacing:-.05em;line-height:1.15;margin:8px 0}h2{font-size:26px;margin:26px 0 14px;letter-spacing:-.03em}h3{font-size:18px}.button,button{background:var(--accent);color:#102826;border:0;border-radius:7px;padding:10px 16px;font-weight:650;cursor:pointer}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}nav a{color:#dfe9eb}.metrics,.charts,.people{display:grid;gap:12px}.metrics{grid-template-columns:repeat(4,1fr)}.metrics>div,.chart,.people article,.quality{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px}.metrics strong{display:block;font:600 35px/1.3 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}.metrics small{font-size:12px}.charts,.people{grid-template-columns:1fr 1fr}.chart:first-child{grid-column:1/-1}.chart img{width:100%;display:block;border-radius:5px;margin-top:12px}.chart:first-child img{max-height:405px;object-fit:contain;background:white}.cardhead a{white-space:nowrap}.quality{margin-top:24px}.quality h2{margin:0 0 8px}form{justify-content:flex-start;flex-wrap:wrap}form label{display:grid;gap:5px}input{background:#101820;border:1px solid #72818b;border-radius:5px;color:white;padding:8px;font:inherit}.tablebox{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:6px 12px;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:#263743}.people h3{margin:6px 0}footer{margin-top:30px!important;padding:18px 0;border-top:1px solid var(--line)}
-@media(max-width:700px){.metrics{grid-template-columns:1fr 1fr}.charts,.people{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column;padding:26px 0 20px}.bar,nav{gap:10px}.bar small{display:none}.chart{padding:11px}.tablebox{font-size:14px}th,td{padding:6px}.wrap{width:94%}}
+:root {
+  color-scheme: dark;
+  --bg: #101820;
+  --panel: #192530;
+  --line: #364450;
+  --muted: #acbbc4;
+  --accent: #8ee4cf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #edf5f5;
+  font: 16px/1.5 "Segoe UI",Arial,sans-serif;
+}
+
+.wrap {
+  width: min(1120px,92%);
+  margin: auto;
+}
+
+header {
+  border-bottom: 1px solid var(--line);
+  background: #121d25;
+}
+
+.bar,.intro,.cardhead,form,nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.bar {
+  min-height: 64px;
+}
+
+.mark {
+  background: var(--accent);
+  color: #14282a;
+  padding: 3px 9px;
+  border-radius: 6px;
+  margin-right: 8px;
+}
+
+.meta {
+  color: var(--accent);
+  font: 600 12px/1.4 Consolas,monospace;
+  letter-spacing: 1px;
+}
+
+.intro {
+  padding: 42px 0 25px;
+}
+
+.sub,small,.metrics span,footer {
+  color: var(--muted);
+}
+
+h1,h2,h3,p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(34px,4.4vw,62px);
+  letter-spacing: -.05em;
+  line-height: 1.15;
+  margin: 8px 0;
+}
+
+h2 {
+  font-size: 26px;
+  margin: 26px 0 14px;
+  letter-spacing: -.03em;
+}
+
+h3 {
+  font-size: 18px;
+}
+
+.button,button {
+  background: var(--accent);
+  color: #102826;
+  border: 0;
+  border-radius: 7px;
+  padding: 10px 16px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+nav a {
+  color: #dfe9eb;
+}
+
+.metrics,.charts,.people {
+  display: grid;
+  gap: 12px;
+}
+
+.metrics {
+  grid-template-columns: repeat(4,1fr);
+}
+
+.metrics>div,.chart,.people article,.quality {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 18px;
+}
+
+.metrics strong {
+  display: block;
+  font: 600 35px/1.3 "Segoe UI",sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.metrics small {
+  font-size: 12px;
+}
+
+.charts,.people {
+  grid-template-columns: 1fr 1fr;
+}
+
+.chart:first-child {
+  grid-column: 1/-1;
+}
+
+.chart img {
+  width: 100%;
+  display: block;
+  border-radius: 5px;
+  margin-top: 12px;
+}
+
+.chart:first-child img {
+  max-height: 405px;
+  object-fit: contain;
+  background: white;
+}
+
+.cardhead a {
+  white-space: nowrap;
+}
+
+.quality {
+  margin-top: 24px;
+}
+
+.quality h2 {
+  margin: 0 0 8px;
+}
+
+form {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+form label {
+  display: grid;
+  gap: 5px;
+}
+
+input {
+  background: #101820;
+  border: 1px solid #72818b;
+  border-radius: 5px;
+  color: white;
+  padding: 8px;
+  font: inherit;
+}
+
+.tablebox {
+  max-height: 340px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,td {
+  text-align: right;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: #263743;
+}
+
+.people h3 {
+  margin: 6px 0;
+}
+
+footer {
+  margin-top: 30px!important;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+@media(max-width:700px) {
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .charts,.people {
+    grid-template-columns: 1fr;
+  }
+
+  .intro {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 26px 0 20px;
+  }
+
+  .bar,nav {
+    gap: 10px;
+  }
+
+  .bar small {
+    display: none;
+  }
+
+  .chart {
+    padding: 11px;
+  }
+
+  .tablebox {
+    font-size: 14px;
+  }
+
+  th,td {
+    padding: 6px;
+  }
+
+  .wrap {
+    width: 94%;
+  }
+
+}
+
