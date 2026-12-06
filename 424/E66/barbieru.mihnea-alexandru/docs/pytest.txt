@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- /workspace/scratch/e8d0e6fba34d/.env314/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/scratch/e8d0e6fba34d/repo/424/E66/barbieru.mihnea-alexandru
+collecting ... collected 17 items
+
+tests/test_data.py::test_csv_matches_verified_transcription PASSED       [  5%]
+tests/test_data.py::test_plot_data[toate-1-169-columns0] PASSED          [ 11%]
+tests/test_data.py::test_plot_data[primele-1-16-columns1] PASSED         [ 17%]
+tests/test_data.py::test_plot_data[ultimele-162-169-columns2] PASSED     [ 23%]
+tests/test_data.py::test_invalid_csv[A,B\n1,2\n] PASSED                  [ 29%]
+tests/test_data.py::test_invalid_csv[Durata,Puls,MaxPuls,Calorii\n] PASSED [ 35%]
+tests/test_data.py::test_invalid_csv[Durata,Puls,MaxPuls,Calorii\n60,abc,110,200\n] PASSED [ 41%]
+tests/test_team.py::test_constructor_and_inheritance PASSED              [ 47%]
+tests/test_team.py::test_counters_and_lifetime PASSED                    [ 52%]
+tests/test_team.py::test_tasks_salary_and_filter PASSED                  [ 58%]
+tests/test_team.py::test_individual_variant PASSED                       [ 64%]
+tests/test_web.py::test_dashboard PASSED                                 [ 70%]
+tests/test_web.py::test_search PASSED                                    [ 76%]
+tests/test_web.py::test_png[toate] PASSED                                [ 82%]
+tests/test_web.py::test_png[primele] PASSED                              [ 88%]
+tests/test_web.py::test_png[ultimele] PASSED                             [ 94%]
+tests/test_web.py::test_csv_and_unknown_plot PASSED                      [100%]
+
+============================== 17 passed in 5.70s ==============================
