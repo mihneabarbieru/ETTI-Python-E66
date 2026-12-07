@@ -1,5 +1,5 @@
 class Employee:
-    """Angajat cu salariu și sarcini proprii. Contorul urmărește instanțele vii."""
+    """Clasa de baza pentru angajati."""
 
     emp_count = 0
 
@@ -8,9 +8,12 @@ class Employee:
         self.salary = salary
         self.tasks = {}
         Employee.emp_count += 1
+        self._counted = True
 
     def __del__(self):
-        Employee.emp_count -= 1
+        if getattr(self, "_counted", False):
+            Employee.emp_count -= 1
+            self._counted = False
 
     def display_emp_count(self):
         print(f"Total angajați: {Employee.emp_count}")

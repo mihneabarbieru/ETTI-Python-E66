@@ -11,8 +11,13 @@ TITLES = {"toate": "Toate înregistrările", "primele": f"Primele {X} înregistr
 
 def load_data(path=CSV_PATH):
     frame = pd.read_csv(path, encoding="utf-8")
-    if list(frame.columns) != COLUMNS or frame.empty:
-        raise ValueError("CSV-ul trebuie să conțină cele patru coloane și cel puțin un rând.")
+
+    if list(frame.columns) != COLUMNS:
+        raise ValueError("Coloanele CSV sunt incorecte.")
+
+    if len(frame) < max(X, Y):
+        raise ValueError("Numar insuficient de inregistrari.")
+
     frame = frame.apply(pd.to_numeric, errors="raise")
     frame.index = pd.RangeIndex(1, len(frame) + 1, name="Înregistrare")
     return frame
